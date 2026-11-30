@@ -145,6 +145,7 @@ import WarrantyRepairAnalytics from "./pages/sv/WarrantyRepairAnalytics";
 import RevisitRepairAnalysis from "./pages/sv/RevisitRepairAnalysis";
 import ServiceVehicleToolManagement from "./pages/sv/ServiceVehicleToolManagement";
 // COM
+import AdminConsole from "./pages/com/AdminConsole";
 import UserManagement from "./pages/com/UserManagement";
 import PermissionMatrix from "./pages/com/PermissionMatrix";
 import OrganizationManagement from "./pages/com/OrganizationManagement";
@@ -193,6 +194,7 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<Dashboard />} />
+        <Route path="/admin" element={<AdminConsole />} />
         <Route path="/executive-kpi" element={<ExecutiveKpiAnalytics />} />
         <Route path="/factory-control" element={<ManufacturingRealtimeControl />} />
         <Route path="/scm-map" element={<GlobalSupplyChainMap />} />

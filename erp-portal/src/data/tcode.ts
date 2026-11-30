@@ -182,6 +182,7 @@ export const ALL_TCODES: TCodeItem[] = [
   { tcode: "MDM-12", sapTcode: "SM30", name: "공통코드 관리", path: "/m/mdm/mdm-12", module: "기준정보", moduleId: "mdm" },
 
   // ── 13. 공통/플랫폼 (COM) ──
+  { tcode: "ADM-01", sapTcode: "SU01_ADM", name: "Admin 사용자 등록·삭제 및 권한 통합관리", path: "/admin", module: "공통/플랫폼", moduleId: "com" },
   { tcode: "COM-01", sapTcode: "SU01", name: "사용자 관리", path: "/m/com/com-01", module: "공통/플랫폼", moduleId: "com" },
   { tcode: "COM-02", sapTcode: "PFCG", name: "권한 매트릭스", path: "/m/com/com-02", module: "공통/플랫폼", moduleId: "com" },
   { tcode: "COM-03", sapTcode: "PP01_ORG", name: "조직도 관리", path: "/m/com/com-03", module: "공통/플랫폼", moduleId: "com" },

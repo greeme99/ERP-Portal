@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { ALL_TCODES, TCodeItem, searchTCodes } from "../../data/tcode";
+import { useAuthz } from "../../services/authz";
 
 const THEMES = [
   { id: "light", label: "라이트" },
@@ -22,6 +23,8 @@ export default function Header({
   onToggleCopilot,
 }: Props) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const authz = useAuthz();
   const [theme, setTheme] = useState(
     () => localStorage.getItem("erp-theme") ?? "light"
   );
@@ -223,7 +226,31 @@ export default function Header({
             ({copilotOpen ? "숨기기" : "보이기"})
           </span>
         </button>
-        <span className="text-[12px] text-sub whitespace-nowrap font-medium">문규 (AX Lab)</span>
+
+        {/* 관리자(Admin) 계정 로그인 시 전용 Admin(사용자 등록/삭제 및 권한관리) 진입 버튼 표시 */}
+        {authz.isAdmin && (
+          <button
+            onClick={() => navigate("/admin")}
+            title="Admin 전용: 사용자 등록/삭제 및 역할별 권한 매트릭스 통합 관리"
+            className={`px-3 py-1 rounded text-[12px] font-bold transition-colors flex items-center gap-1 border ${
+              location.pathname === "/admin"
+                ? "bg-purple-600 text-white border-purple-700 shadow-sm"
+                : "bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100"
+            }`}
+          >
+            <span>🛡️ Admin</span>
+          </button>
+        )}
+
+        <span
+          onClick={() => authz.isAdmin && navigate("/admin")}
+          title={authz.isAdmin ? "클릭하여 Admin 사용자·권한 관리로 이동" : "하단 상태바에서 로그인 계정을 전환할 수 있습니다"}
+          className={`text-[12px] text-sub whitespace-nowrap font-medium ${
+            authz.isAdmin ? "cursor-pointer hover:text-accent" : ""
+          }`}
+        >
+          {String(authz.user?.name ?? "문규")} ({String(authz.user?.dept ?? "AX Lab")} · {String(authz.user?.role ?? "관리자")})
+        </span>
       </div>
 
 
