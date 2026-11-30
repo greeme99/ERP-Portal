@@ -537,7 +537,7 @@ async function logBackendFailureAndNotifyAdmin({ storage, identity, userQuery, i
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        text: `🚨 *[ERP AI Copilot 2단계 EXAONE 응답 지연 알림]*\n• 사용자: ${alertPayload.userId} (${alertPayload.userRole})\n• 시도 횟수: ${attempts}회 (1회 자동 재시도 포함)\n• 내부 사유: ${internalReason}`,
+        text: `🚨 *[ERP AI Assistant 2단계 EXAONE 응답 지연 알림]*\n• 사용자: ${alertPayload.userId} (${alertPayload.userRole})\n• 시도 횟수: ${attempts}회 (1회 자동 재시도 포함)\n• 내부 사유: ${internalReason}`,
       }),
     }).catch(() => {});
   }

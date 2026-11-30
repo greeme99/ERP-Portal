@@ -219,7 +219,7 @@ export function aiCfo(): string {
   const overdue = arStore.getAll().filter((a) => a.status === "미수" && a.dueDate < TODAY);
   const apOpen = apStore.getAll().filter((a) => a.status === "미지급");
   const hotBudgets = budgetStore.getAll().filter((b) => b.used / b.budget >= 0.9);
-  return `💰 AI CFO Copilot 요약\n· 매출(출하 기준) ${fmtEok(k.revenue)} | 매출총이익 ${fmtEok(k.profit)}${k.marginPct !== null ? ` (마진 ${k.marginPct.toFixed(1)}%)` : ""}\n· 재고자산 ${fmtEok(k.invValue)}${k.turnover !== null ? ` | 회전율(연환산) ${k.turnover.toFixed(1)}회` : ""}\n· 연체채권 ${overdue.length}건 ${fmtEok(overdue.reduce((s, a) => s + a.amount, 0))} / 미지급채무 ${apOpen.length}건 ${fmtEok(apOpen.reduce((s, a) => s + a.amount, 0))}\n${hotBudgets.length > 0 ? `· ⚠️ 예산 90%+ 부서: ${hotBudgets.map((b) => b.dept).join(", ")}` : "· 예산 집행 정상 범위"}`;
+  return `💰 AI CFO Assistant 요약\n· 매출(출하 기준) ${fmtEok(k.revenue)} | 매출총이익 ${fmtEok(k.profit)}${k.marginPct !== null ? ` (마진 ${k.marginPct.toFixed(1)}%)` : ""}\n· 재고자산 ${fmtEok(k.invValue)}${k.turnover !== null ? ` | 회전율(연환산) ${k.turnover.toFixed(1)}회` : ""}\n· 연체채권 ${overdue.length}건 ${fmtEok(overdue.reduce((s, a) => s + a.amount, 0))} / 미지급채무 ${apOpen.length}건 ${fmtEok(apOpen.reduce((s, a) => s + a.amount, 0))}\n${hotBudgets.length > 0 ? `· ⚠️ 예산 90%+ 부서: ${hotBudgets.map((b) => b.dept).join(", ")}` : "· 예산 집행 정상 범위"}`;
 }
 
 export const AI_AGENTS = [
@@ -227,7 +227,7 @@ export const AI_AGENTS = [
   { name: "AI Buyer", desc: "구매추천·공급사 평가", run: aiBuyer, keywords: ["구매", "발주", "자재", "공급사", "pr", "po"] },
   { name: "AI Scheduler", desc: "생산스케줄 최적화", run: aiScheduler, keywords: ["생산", "작업", "일정", "스케줄", "납기"] },
   { name: "AI Quality Engineer", desc: "품질이상 탐지", run: aiQualityEngineer, keywords: ["품질", "불량", "검사", "spc", "cpk"] },
-  { name: "AI CFO Copilot", desc: "경영지표·의사결정", run: aiCfo, keywords: ["매출", "이익", "손익", "원가", "재무", "채권", "kpi", "경영"] },
+  { name: "AI CFO Assistant", desc: "경영지표·의사결정", run: aiCfo, keywords: ["매출", "이익", "손익", "원가", "재무", "채권", "kpi", "경영"] },
 ];
 
 export type RuleMatchResult =

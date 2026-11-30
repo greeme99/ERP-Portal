@@ -1,4 +1,4 @@
-// AI Copilot — 3단계 하이브리드 아키텍처 (Rule-base ➔ LG K-EXAONE 2.5 + 권한 기반 하이브리드 RAG ➔ 3단계 안전망 Graceful Fallback)
+// AI Assistant — 3단계 하이브리드 아키텍처 (Rule-base ➔ LG K-EXAONE 2.5 + 권한 기반 하이브리드 RAG ➔ 3단계 안전망 Graceful Fallback)
 // ① RAG 주입: 비정형 매뉴얼(Vector DB Top 3~5 Chunks) + 정형 트랜잭션(Read-only Function Calling JSON) + RBAC Metadata Filtering
 // ② 미연결 처리: 타임아웃(5~10초) + 백엔드 1회 자동 재시도(1~2초) + 에러코드 비노출 + 1단계 추천 키워드 / ERP 메뉴 링크 / 헬프데스크 문의 버튼
 import { useEffect, useState } from "react";
@@ -45,7 +45,7 @@ export default function CopilotPanel() {
       role: "ai",
       tier: 1,
       badge: "3단계 하이브리드 AI 가동중",
-      text: "ERP AI Copilot입니다.\n· 1단계: Rule-base 5대 Agent 즉시 응답\n· 2단계: LG K-EXAONE 2.5 (k-exaone_v2.5) + RBAC 하이브리드 RAG (Vector DB 매뉴얼 + Read-only API JSON)\n· 3단계(안전망): 응답 지연(5~10초) 시 추천 키워드·메뉴 바로가기·헬프데스크 자동 연결",
+      text: "ERP AI Assistant입니다.\n· 1단계: Rule-base 5대 Agent 즉시 응답\n· 2단계: LG K-EXAONE 2.5 (k-exaone_v2.5) + RBAC 하이브리드 RAG (Vector DB 매뉴얼 + Read-only API JSON)\n· 3단계(안전망): 응답 지연(5~10초) 시 추천 키워드·메뉴 바로가기·헬프데스크 자동 연결",
     },
   ]);
   const [input, setInput] = useState("");
@@ -206,7 +206,7 @@ export default function CopilotPanel() {
       <div className="px-3.5 py-2.5 border-b border-line flex items-center justify-between">
         <div>
           <div className="font-bold text-[13px] flex items-center gap-1.5">
-            <span>🤖 AI Copilot</span>
+            <span>🤖 AI Assistant</span>
             <span className="px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 text-[10px] font-semibold">
               Rule ➔ EXAONE 2.5 ➔ 안전망
             </span>

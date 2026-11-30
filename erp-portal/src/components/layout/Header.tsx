@@ -208,17 +208,17 @@ export default function Header({
           🔔
           <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-red-500" />
         </button>
-        {/* 3. 우측 AI Copilot 패널 숨기기/보이기 버튼 */}
+        {/* 3. 우측 AI Assistant 패널 숨기기/보이기 버튼 */}
         <button
           onClick={onToggleCopilot}
-          title={copilotOpen ? "우측 AI Copilot 패널 숨기기" : "우측 AI Copilot 패널 보이기"}
+          title={copilotOpen ? "우측 AI Assistant 패널 숨기기" : "우측 AI Assistant 패널 보이기"}
           className={`px-3 py-1 rounded text-[12px] font-semibold transition-colors flex items-center gap-1 ${
             copilotOpen
               ? "bg-accent text-white hover:bg-accent/80"
               : "bg-surface text-sub border border-line hover:text-main"
           }`}
         >
-          <span>🤖 AI Copilot</span>
+          <span>🤖 AI Assistant</span>
           <span className="text-[10px] font-normal opacity-90">
             ({copilotOpen ? "숨기기" : "보이기"})
           </span>
