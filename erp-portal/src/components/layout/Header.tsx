@@ -227,11 +227,22 @@ export default function Header({
           </span>
         </button>
 
-        {/* 관리자(Admin) 계정 로그인 시 전용 Admin(사용자 등록/삭제 및 권한관리) 진입 버튼 표시 */}
+        {/* 관리자(Admin) 계정 로그인 시 전용 Admin(사용자 등록/삭제 및 권한관리) 별도 브라우저 창 오픈 버튼 표시 */}
         {authz.isAdmin && (
           <button
-            onClick={() => navigate("/admin")}
-            title="Admin 전용: 사용자 등록/삭제 및 역할별 권한 매트릭스 통합 관리"
+            onClick={() => {
+              const win = window.open(
+                "/admin",
+                "ERP_Admin_Console",
+                "popup=yes,width=1380,height=900,left=120,top=60,resizable=yes,scrollbars=yes"
+              );
+              if (win) {
+                win.focus();
+              } else {
+                window.open("/admin", "_blank");
+              }
+            }}
+            title="Admin 전용: 별도 브라우저 창으로 사용자 등록/삭제 및 역할별 권한 매트릭스 통합 관리 열기"
             className={`px-3 py-1 rounded text-[12px] font-bold transition-colors flex items-center gap-1 border ${
               location.pathname === "/admin"
                 ? "bg-purple-600 text-white border-purple-700 shadow-sm"
@@ -239,15 +250,13 @@ export default function Header({
             }`}
           >
             <span>🛡️ Admin</span>
+            <span className="text-[10px] opacity-80">↗</span>
           </button>
         )}
 
         <span
-          onClick={() => authz.isAdmin && navigate("/admin")}
-          title={authz.isAdmin ? "클릭하여 Admin 사용자·권한 관리로 이동" : "하단 상태바에서 로그인 계정을 전환할 수 있습니다"}
-          className={`text-[12px] text-sub whitespace-nowrap font-medium ${
-            authz.isAdmin ? "cursor-pointer hover:text-accent" : ""
-          }`}
+          title="하단 상태바에서 로그인 계정을 전환할 수 있습니다"
+          className="text-[12px] text-sub whitespace-nowrap font-medium"
         >
           {String(authz.user?.name ?? "문규")} ({String(authz.user?.dept ?? "AX Lab")} · {String(authz.user?.role ?? "관리자")})
         </span>

@@ -254,7 +254,40 @@ export default function AdminConsole() {
     );
 
   return (
-    <div className="space-y-4">
+    <div className="min-h-screen bg-surface text-ink flex flex-col">
+      {/* 별도 브라우저 창 전용 상단 Admin 헤더 바 */}
+      <header className="h-12 shrink-0 px-6 border-b border-line bg-panel flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          <span className="px-2 py-0.5 rounded bg-purple-600 text-white text-[11px] font-bold">
+            🛡️ AX-ERP Admin Console
+          </span>
+          <span className="text-[12px] font-semibold text-ink">
+            사용자 계정 등록·삭제 및 역할×모듈 접근권한(RBAC) 관리
+          </span>
+          <span className="text-[11px] text-sub hidden sm:inline">
+            | SQLite(WAL) DB 실시간 동기화
+          </span>
+        </div>
+        <div className="flex items-center gap-3 text-[12px]">
+          <span className="text-sub">
+            로그인 관리자: <b className="text-ink">{String(authz.user?.name)} ({String(authz.user?.dept)})</b>
+          </span>
+          <button
+            onClick={() => {
+              if (window.opener) {
+                window.close();
+              } else {
+                window.location.href = "/";
+              }
+            }}
+            className="px-3 py-1 rounded border border-line bg-surface hover:bg-accent-soft text-[11px] font-semibold"
+          >
+            ✕ 창 닫기
+          </button>
+        </div>
+      </header>
+
+      <div className="flex-1 p-6 max-w-7xl w-full mx-auto space-y-4">
       {/* 상단 타이틀 및 탭 바 */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-panel border border-line rounded-xl p-4">
         <div>
@@ -787,6 +820,7 @@ export default function AdminConsole() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

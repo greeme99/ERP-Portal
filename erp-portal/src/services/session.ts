@@ -22,6 +22,15 @@ const DEFAULT_USER_ID = "U-1001";
 const listeners = new Set<() => void>();
 let currentUserId = readStored() ?? DEFAULT_USER_ID;
 
+if (typeof globalThis.addEventListener === "function") {
+  globalThis.addEventListener("storage", (e: StorageEvent) => {
+    if (e.key === SESSION_KEY && e.newValue && e.newValue !== currentUserId) {
+      currentUserId = e.newValue;
+      listeners.forEach((l) => l());
+    }
+  });
+}
+
 function readStored(): string | null {
   try {
     const raw = globalThis.localStorage?.getItem(SESSION_KEY);

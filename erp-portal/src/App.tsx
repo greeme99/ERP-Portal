@@ -192,9 +192,10 @@ import CouponPromotionManagement from "./pages/mk/CouponPromotionManagement";
 export default function App() {
   return (
     <Routes>
+      {/* 별도 브라우저 창으로 열리는 독립 Admin 콘솔 (메인 포탈 사이드 메뉴/레이아웃 분리) */}
+      <Route path="/admin" element={<AdminConsole />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Dashboard />} />
-        <Route path="/admin" element={<AdminConsole />} />
         <Route path="/executive-kpi" element={<ExecutiveKpiAnalytics />} />
         <Route path="/factory-control" element={<ManufacturingRealtimeControl />} />
         <Route path="/scm-map" element={<GlobalSupplyChainMap />} />

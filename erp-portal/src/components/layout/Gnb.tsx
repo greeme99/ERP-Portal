@@ -27,20 +27,6 @@ export default function Gnb() {
       >
         🏠 메인 포탈
       </NavLink>
-      {authz.isAdmin && (
-        <NavLink
-          to="/admin"
-          className={({ isActive }) =>
-            `block px-4 py-2.5 text-[12px] font-bold border-b border-line transition-colors ${
-              isActive
-                ? "bg-purple-600 text-white"
-                : "bg-purple-50/70 text-purple-700 hover:bg-purple-100"
-            }`
-          }
-        >
-          🛡️ Admin (사용자·권한 관리)
-        </NavLink>
-      )}
       <nav className="py-1">
         {visibleModules.map((m) => (
           <div key={m.id}>

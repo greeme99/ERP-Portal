@@ -33,6 +33,31 @@ export function setWriteFailureHandler(handler: (message: string) => void) {
 // 부트스트랩이 끝난 뒤 서버 스냅샷을 주입할 수 있도록 키 있는 store 를 등록해 둔다.
 const keyedStores = new Map<string, (rows: Entity[]) => void>();
 
+// 별도 브라우저 창(예: Admin 콘솔 창 <-> 메인 포탈 창) 간 실시간 엔티티 동기화 채널
+const storeSyncChannel =
+  typeof globalThis.BroadcastChannel !== "undefined"
+    ? new globalThis.BroadcastChannel("erp-portal:store-sync:v1")
+    : null;
+
+if (storeSyncChannel) {
+  storeSyncChannel.onmessage = (ev) => {
+    const msg = ev?.data;
+    if (msg && typeof msg.key === "string" && Array.isArray(msg.rows)) {
+      const adopt = keyedStores.get(msg.key);
+      if (adopt) adopt(msg.rows);
+    }
+  };
+}
+
+function broadcastStoreChange(storageKey: string | undefined, rows: Entity[]) {
+  if (!storageKey || !storeSyncChannel) return;
+  try {
+    storeSyncChannel.postMessage({ key: storageKey, rows });
+  } catch {
+    // ignore broadcast errors
+  }
+}
+
 /**
  * bootstrapBackend() 직후 1회 호출한다. 서버 스냅샷이 있는 키만 캐시를 교체한다.
  * 서버에 없는 키는 seed 상태로 남고 첫 쓰기 때 서버에 생성된다.
@@ -294,6 +319,7 @@ export function createStore(initialOrKey: Entity[] | string, keyedInitial?: Enti
       data = [created, ...data];
       persist();
       emit();
+      broadcastStoreChange(storageKey, data);
       sendWrite("신규 등록", () => remote.createRow(storageKey!, created, rollback("신규 등록")));
       return created;
     },
@@ -302,12 +328,14 @@ export function createStore(initialOrKey: Entity[] | string, keyedInitial?: Enti
       data = data.map((r) => (r.id === id ? { ...r, ...safePatch, id } : r));
       persist();
       emit();
+      broadcastStoreChange(storageKey, data);
       sendWrite("수정", () => remote.updateRow(storageKey!, id, safePatch, rollback("수정")));
     },
     remove(ids) {
       data = data.filter((r) => !ids.includes(r.id));
       persist();
       emit();
+      broadcastStoreChange(storageKey, data);
       sendWrite("삭제", () => remote.removeRows(storageKey!, ids, rollback("삭제")));
     },
     replaceAll(rows) {
@@ -315,6 +343,7 @@ export function createStore(initialOrKey: Entity[] | string, keyedInitial?: Enti
       observeEntitySequences(data);
       persist();
       emit();
+      broadcastStoreChange(storageKey, data);
       if (isRest() && storageKey) {
         serverKnowsKey = true;
         remote.replaceAll(storageKey, data, rollback("일괄 반영"));
