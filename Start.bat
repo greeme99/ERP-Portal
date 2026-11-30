@@ -25,7 +25,7 @@ start "ERP_PORTAL_SQLITE_SERVER" /MIN cmd /c "set PORT=8080&& set HOST=0.0.0.0&&
 for /l %%i in (1,1,10) do (
     netstat -ano | findstr /R /C:":8080 .*LISTENING" > nul 2>&1
     if !errorlevel! equ 0 goto :SERVER_READY
-    timeout /t 1 /nobreak > nul
+    ping 127.0.0.1 -n 2 > nul
 )
 :SERVER_READY
 for /f "tokens=5" %%p in ('netstat -ano ^| findstr /R /C:":8080 .*LISTENING"') do (
@@ -48,5 +48,5 @@ echo  [OK] ERP Server is running and Chrome has been launched.
 echo  - URL: http://localhost:8080
 echo  - Run Stop.bat to stop the server and clear resident memory.
 echo ============================================================================
-timeout /t 2 > nul
+ping 127.0.0.1 -n 2 > nul
 exit /b 0

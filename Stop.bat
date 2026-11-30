@@ -40,5 +40,5 @@ goto :DONE
 echo  [WARN] Port 8080 is still occupied. Please run Stop.bat as Administrator.
 :DONE
 echo ============================================================================
-timeout /t 2 > nul
+ping 127.0.0.1 -n 2 > nul
 exit /b 0
